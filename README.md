@@ -34,7 +34,14 @@ Development canaries covered a one-line change, fake-data input validation, a bo
 
 On the bounded authorization canary, the observed context reduction also depended on a short mechanical Codex workflow router. Installing this repository installs the Skill only; it does not rewrite global Agent rules. See [the optional Codex integration example](examples/codex-integration.md) if your runtime currently reads a large SOP for every task.
 
-The optional integration includes a standard-library validator that enforces the one-way invariant `inline Light => router §0 Light`.
+The optional integration checks `inline Light => router §0 Light` for the wording in [SKILL.md](SKILL.md) and the Light definition column in [the sample router](tests/router.md). It checks seven boundaries and rejects unrecognized exclusions. Review new wording before updating the validator.
+
+Run the validator and its regression tests offline with Python 3 from the repository root. These tests cover the text checks only. The development canaries above were separate agent runs.
+
+```bash
+python3 scripts/validate_light_tiering.py --router tests/router.md
+python3 -B -m unittest discover -s tests -v
+```
 
 ## Usage
 
